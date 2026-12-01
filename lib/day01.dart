@@ -1,6 +1,6 @@
-Map<int, int> numberCount = {};
-
 int calculatePart1(List<int> numbers) {
+  Map<int, int> numberCount = {};
+
   for (final number in numbers) {
     numberCount.update(number, (value) => value + 1, ifAbsent: () => 0);
   }
@@ -16,6 +16,8 @@ int calculatePart1(List<int> numbers) {
 }
 
 int calculatePart2(List<int> numbers) {
+  Map<int, int> numberCount = {};
+
   for (final number in numbers) {
     numberCount.update(number, (value) => value + 1, ifAbsent: () => 0);
   }
