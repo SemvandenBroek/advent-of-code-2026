@@ -28,25 +28,29 @@ final List<int> _testInput = List.from([
 ]);
 
 void main() {
-  test('part1TestInput', () {
-    expect(calculatePart1(_testInput), 186276);
+  group('part1', () {
+    test('testInput', () {
+      expect(calculatePart1(_testInput), 186276);
+    });
+
+    test('actualInput', () async {
+      final lines = await readPuzzleLines('inputs/day01.txt');
+      final numberLines = lines.map((line) => int.parse(line)).toList();
+
+      expect(calculatePart1(numberLines), 273992372);
+    });
   });
 
-  test('part1ActualInput', () async {
-    final lines = await readPuzzleLines('inputs/day01.txt');
-    final numberLines = lines.map((line) => int.parse(line)).toList();
+  group('part2', () {
+    test('testInput', () {
+      expect(calculatePart2(_testInput), 193050);
+    });
 
-    expect(calculatePart1(numberLines), 273992372);
-  });
+    test('actualInput', () async {
+      final lines = await readPuzzleLines('inputs/day01.txt');
+      final numberLines = lines.map((line) => int.parse(line)).toList();
 
-  test('part2TestInput', () {
-    expect(calculatePart2(_testInput), 193050);
-  });
-
-  test('part2ActualInput', () async {
-    final lines = await readPuzzleLines('inputs/day01.txt');
-    final numberLines = lines.map((line) => int.parse(line)).toList();
-
-    expect(calculatePart2(numberLines), 100606968);
+      expect(calculatePart2(numberLines), 100606968);
+    });
   });
 }
