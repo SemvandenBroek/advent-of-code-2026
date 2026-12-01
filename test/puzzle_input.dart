@@ -1,13 +1,6 @@
-import 'dart:convert';
 import 'dart:io';
 
-Future<List<String>> readPuzzleLines(String filename) {
-  final puzzleInput = File(filename);
+Future<List<T>> readPuzzle<T>(String f, T Function(String) parse) async =>
+    (await File(f).readAsLines()).map(parse).toList();
 
-  Stream<String> lines = puzzleInput
-      .openRead()
-      .transform(utf8.decoder)
-      .transform(LineSplitter());
-
-  return lines.toList();
-}
+Future<List<String>> readPuzzleLines(String f) => readPuzzle(f, (s) => s);

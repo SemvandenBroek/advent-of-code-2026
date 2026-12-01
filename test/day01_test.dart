@@ -34,10 +34,9 @@ void main() {
     });
 
     test('actualInput', () async {
-      final lines = await readPuzzleLines('inputs/day01.txt');
-      final numberLines = lines.map((line) => int.parse(line)).toList();
+      final lines = await readPuzzle('inputs/day01.txt', int.parse);
 
-      expect(calculatePart1(numberLines), 273992372);
+      expect(calculatePart1(lines), 273992372);
     });
   });
 
@@ -47,10 +46,9 @@ void main() {
     });
 
     test('actualInput', () async {
-      final lines = await readPuzzleLines('inputs/day01.txt');
-      final numberLines = lines.map((line) => int.parse(line)).toList();
+      final lines = await readPuzzle('inputs/day01.txt', int.parse);
 
-      expect(calculatePart2(numberLines), 100606968);
+      expect(calculatePart2(lines), 100606968);
     });
   });
 }
