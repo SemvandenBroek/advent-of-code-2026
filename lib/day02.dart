@@ -1,5 +1,4 @@
-// const waypointOrder = 'roygbv';
-List<Waypoint> waypointList = List<Waypoint>.from([
+List<Waypoint> _defaultWaypointList = List<Waypoint>.from([
   Waypoint.red,
   Waypoint.orange,
   Waypoint.yellow,
@@ -28,11 +27,12 @@ enum Waypoint {
 
   int getDistanceToNext(Waypoint waypoint) {
     if (waypoint == this) {
-      return waypointList.length;
+      return _defaultWaypointList.length;
     }
 
-    return (waypointList.indexOf(waypoint) - waypointList.indexOf(this)) %
-        waypointList.length;
+    return (_defaultWaypointList.indexOf(waypoint) -
+            _defaultWaypointList.indexOf(this)) %
+        _defaultWaypointList.length;
   }
 }
 
@@ -47,6 +47,16 @@ class Robot({required final Waypoint start}) {
     _currentWaypoint = p;
   }
 
+  List<Waypoint> getOptimizedWaypoints(List<Waypoint> program) {
+    final result = List<Waypoint>.from(program);
+    result.sort(
+      (a, b) =>
+          start.getDistanceToNext(a) > start.getDistanceToNext(b) ? -1 : 1,
+    );
+
+    return result;
+  }
+
   Waypoint get currentWaypoint => _currentWaypoint;
   int get totalDistanceTravelled => _totalDistanceTravelled;
   int get mostRecentDistanceTravelled => _mostRecentDistanceTravelled;
@@ -59,6 +69,20 @@ int calculatePart1(String inputProgram) {
   final robot = Robot(start: .red);
 
   for (final waypoint in program) {
+    robot.moveToWaypoint(waypoint);
+  }
+
+  return robot.totalDistanceTravelled;
+}
+
+int calculatePart2(String inputProgram) {
+  List<Waypoint> program = inputProgram.runes
+      .map((r) => Waypoint.fromLetter(String.fromCharCode(r)))
+      .toList();
+  final robot = Robot(start: .red);
+
+  final waypoints = robot.getOptimizedWaypoints(program);
+  for (final waypoint in waypoints) {
     robot.moveToWaypoint(waypoint);
   }
 
