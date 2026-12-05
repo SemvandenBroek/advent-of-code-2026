@@ -57,11 +57,10 @@ void main() {
     // Two squares
     test('exampleInput5 should have 2 squares', () {
       const input = """
-          #.###
-          .##.#
-          ##.##
-          .#.#.
-          .##.#
+          #..#
+          .##.
+          .##.
+          #..#
         """;
 
       expect(calculatePart1(input), 2);
