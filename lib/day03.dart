@@ -57,109 +57,72 @@ class Grid(this._area) {
   }
 
   Point<int> get dimensions {
-    return Point(_area.first.length, _area.length);
+    return Point(width, height);
   }
 
+  int get height {
+    return _area.length;
+  }
+
+  int get width {
+    return _area.first.length;
+  }
+
+  /// Part 1 of the solution does not say that rectangles need to be taken into account, only squares.
   Set<Square> findTreeSquares() {
     final Set<Square> squaresSet = {};
 
-    for (var i = 0; i < _area.length; i++) {
-      final line = _area.elementAt(i);
-      for (var j = 0; j < line.length; j++) {
-        final element = line.elementAt(j);
+    for (var row = 0; row < height; row++) {
+      final line = _area.elementAt(row);
+      for (var column = 0; column < width; column++) {
+        final element = line.elementAt(column);
 
         if (element == .tree) {
           /// Setup the coordinates of a square, a is the leftmost top corner, then clockwise b, c and d
           /// A -- B
           /// |    |
           /// D -- C
-          final pointA = Point(j, i);
+          final pointA = Point(column, row);
           Point<int>? pointB;
           Point<int>? pointC;
           Point<int>? pointD;
 
-          // Calculate point B: search to the right of A
+          // Iterate outward, what can we find?
           for (
-            var lineSearchIndex = j + 1;
-            lineSearchIndex < line.length;
-            lineSearchIndex++
-          ) {
-            final searchElement = line.elementAt(lineSearchIndex);
-            if (searchElement == .tree) {
-              pointB = Point(lineSearchIndex, i);
-              break;
-            }
-          }
-
-          // Early exit, point B was not found
-          if (pointB == null) {
-            continue;
-          }
-
-          // Calculate point C: search downwards from B
-          for (
-            var columnSearchIndex = pointB.y + 1;
-            columnSearchIndex < _area.length;
+            var columnSearchIndex = column + 1;
+            columnSearchIndex < width;
             columnSearchIndex++
           ) {
-            final searchElement = _area
-                .elementAt(columnSearchIndex)
-                .elementAt(pointB.x);
-            if (searchElement == .tree) {
-              pointC = Point(pointB.x, columnSearchIndex);
-              break;
+            final columnOffset = columnSearchIndex - column;
+            // Check if the column entry is a tree
+            final searchElement = line.elementAt(columnSearchIndex);
+            if (searchElement != .tree) {
+              continue;
             }
-          }
 
-          // Early exit, point C was not found
-          if (pointC == null) {
-            continue;
-          }
-
-          // Calculate point D: search to the left of point C
-          for (
-            var lineSearchIndex = pointC.x - 1;
-            lineSearchIndex >= 0;
-            lineSearchIndex--
-          ) {
-            final searchElement = _area
-                .elementAt(pointC.y)
-                .elementAt(lineSearchIndex);
-            if (searchElement == .tree) {
-              pointD = Point(lineSearchIndex, pointC.y);
-              break;
+            pointB = Point(columnSearchIndex, pointA.y);
+            if (!hasTree(pointB)) {
+              continue;
             }
-          }
 
-          // Early exit, point D was not found
-          if (pointD == null) {
-            continue;
-          }
-
-          // Invariant check, the path from point A to point D should be unobstructed
-          var pointAtoPointDObstructed = false;
-          for (
-            var columnSearchIndex = pointA.y + 1;
-            columnSearchIndex < pointD.y;
-            columnSearchIndex++
-          ) {
-            final searchElement = _area
-                .elementAt(columnSearchIndex)
-                .elementAt(pointA.x);
-            if (searchElement != .ground) {
-              pointAtoPointDObstructed = true;
-              break;
+            // We can't search outside of the height of this Grid
+            if (pointA.y + columnOffset >= height) {
+              continue;
             }
-          }
 
-          // Invariant check 2, point D should have the same X coordinate as point A and the path should be unobstructed
-          if (pointAtoPointDObstructed == true || pointD.x != pointA.x) {
-            continue;
-          }
+            // Because it's a square, point C needs to be the same amount of steps down as we are to the right of A
+            pointC = Point(columnSearchIndex, pointA.y + columnOffset);
+            if (!hasTree(pointC)) {
+              continue;
+            }
+            pointD = Point(column, pointA.y + columnOffset);
+            if (!hasTree(pointD)) {
+              continue;
+            }
 
-          // Create square
-          final square = Square(pointA, pointB, pointC, pointD);
-          squaresSet.add(square);
+            final square = Square(pointA, pointB, pointC, pointD);
+            squaresSet.add(square);
+          }
         }
       }
     }

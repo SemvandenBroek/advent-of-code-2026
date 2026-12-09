@@ -133,7 +133,7 @@ void main() {
     test('actualInput', () async {
       final line = await File('inputs/day03.txt').readAsString();
 
-      expect(calculatePart1(line), 0);
+      expect(calculatePart1(line), 387);
     });
   });
 }
