@@ -130,6 +130,68 @@ class Grid(this._area) {
     return squaresSet;
   }
 
+  /// Part 2 of the solution does not say that rectangles need to be taken into account, only squares. But they can be rotated
+  Set<Square> findRotatedTreeSquares() {
+    final Set<Square> squaresSet = {};
+
+    for (var row = 0; row < height; row++) {
+      final line = _area.elementAt(row);
+      for (var column = 0; column < width; column++) {
+        final element = line.elementAt(column);
+
+        if (element == .tree) {
+          /// Setup the coordinates of a square, a is the leftmost top corner, then clockwise b, c and d
+          /// A -- B
+          /// |    |
+          /// D -- C
+          final pointA = Point(column, row);
+          Point<int>? pointB;
+          Point<int>? pointC;
+          Point<int>? pointD;
+
+          // Iterate outward, what can we find?
+          for (
+            var columnSearchIndex = column + 1;
+            columnSearchIndex < width;
+            columnSearchIndex++
+          ) {
+            final columnOffset = columnSearchIndex - column;
+            // Check if the column entry is a tree
+            final searchElement = line.elementAt(columnSearchIndex);
+            if (searchElement != .tree) {
+              continue;
+            }
+
+            pointB = Point(columnSearchIndex, pointA.y);
+            if (!hasTree(pointB)) {
+              continue;
+            }
+
+            // We can't search outside of the height of this Grid
+            if (pointA.y + columnOffset >= height) {
+              continue;
+            }
+
+            // Because it's a square, point C needs to be the same amount of steps down as we are to the right of A
+            pointC = Point(columnSearchIndex, pointA.y + columnOffset);
+            if (!hasTree(pointC)) {
+              continue;
+            }
+            pointD = Point(column, pointA.y + columnOffset);
+            if (!hasTree(pointD)) {
+              continue;
+            }
+
+            final square = Square(pointA, pointB, pointC, pointD);
+            squaresSet.add(square);
+          }
+        }
+      }
+    }
+
+    return squaresSet;
+  }
+
   bool hasTree(Point<int> position) {
     return _area.elementAt(position.x).elementAt(position.y) == .tree;
   }
@@ -138,6 +200,13 @@ class Grid(this._area) {
 int calculatePart1(String input) {
   final grid = Grid.fromPuzzleInput(input);
   final set = grid.findTreeSquares();
+
+  return set.length;
+}
+
+int calculatePart2(String input) {
+  final grid = Grid.fromPuzzleInput(input);
+  final set = grid.findRotatedTreeSquares();
 
   return set.length;
 }
