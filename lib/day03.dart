@@ -251,7 +251,7 @@ class Grid(this._area) {
 
 int calculatePart1(String input) {
   final grid = Grid.fromPuzzleInput(input);
-  final set = grid.findRotatedTreeSquares();
+  final set = grid.findTreeSquares();
 
   return set.length;
 }
