@@ -120,3 +120,8 @@ int calculatePart1(String input) {
 
   return cost;
 }
+
+int calculatePart2(String input) {
+  final line = input.replaceAll('\n', '').replaceAll(' ', '');
+  return calculateLineCost(line);
+}

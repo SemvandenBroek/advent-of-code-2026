@@ -66,4 +66,34 @@ void main() {
       expect(calculatePart1(line), 8048);
     });
   });
+
+  group('part2', () {
+    test('exampleInput1', () {
+      const input = """
+        rro??
+        ?g
+        ?g???
+        ??r?????
+        ??g?
+        ??
+        yy?v?o
+        ???v
+        b?g??
+        ?y??v?or
+        ????r?o
+        ??
+        ?????
+        ?r??v?r
+      """;
+
+      expect(calculatePart2(input), 16);
+    });
+
+    test('actualInput', () async {
+      final line = await File('inputs/day04.txt').readAsString();
+
+      // Actual result
+      expect(calculatePart2(line), 1846);
+    });
+  });
 }
